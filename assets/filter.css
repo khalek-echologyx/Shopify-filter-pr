@@ -1,0 +1,443 @@
+.custom-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.custom-filter__button {
+    border-radius: 32px;
+    border: 1px solid #1A1A1A;
+    padding-top: 4px;
+    padding-right: 25.36px;
+    padding-left: 25.36px;
+    background-color: #ffffff;
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 24px;
+    flex-shrink: 0;
+}
+
+/* Row of active filter pills */
+.custom-filter__active-pills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    animation: cf-pills-in 180ms ease both;
+}
+
+@keyframes cf-pills-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Individual pill — same style as the Filters button */
+.custom-filter__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 32px;
+    border: 1px solid #1A1A1A;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    padding-right: 25.36px;
+    padding-left: 25.36px;
+    background-color: #ffffff;
+    color: #1A1A1A;
+    font-size: 24px;
+    line-height: 24px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 140ms ease, color 140ms ease;
+}
+
+.custom-filter__pill:hover {
+    background: #1A1A1A;
+    color: #fff;
+}
+
+.custom-filter__pill-remove {
+    font-size: 20px;
+    line-height: 1;
+    opacity: 0.65;
+}
+
+.custom-filter__pill:hover .custom-filter__pill-remove {
+    opacity: 1;
+}
+
+/* "Clear all" pill — plain underline text, no border */
+.custom-filter__pill--clear {
+    border-color: transparent;
+    background: transparent;
+    padding-inline: 4px;
+    font-size: 18px;
+    text-decoration: underline;
+    color: #1A1A1A;
+}
+
+.custom-filter__pill--clear:hover {
+    background: transparent;
+    color: #1A1A1A;
+    opacity: 0.6;
+}
+
+
+.custom-filter-sidebar {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.custom-filter-sidebar[aria-hidden='false'] {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.custom-filter-sidebar__backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    background: rgb(0 0 0 / 45%);
+    opacity: 0;
+    transition: opacity 220ms ease;
+}
+
+.custom-filter-sidebar[aria-hidden='false'] .custom-filter-sidebar__backdrop {
+    opacity: 1;
+}
+
+.custom-filter-sidebar__panel {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(480px, 90vw);
+    max-width: 100%;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    box-shadow: 12px 0 30px rgb(0 0 0 / 15%);
+    transform: translateX(-100%);
+    transition: transform 220ms ease;
+}
+
+.custom-filter-sidebar[aria-hidden='false'] .custom-filter-sidebar__panel {
+    transform: translateX(0);
+}
+
+.custom-filter-sidebar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 20px 42px 0px 38px;
+}
+
+.custom-filter-sidebar__header h2 {
+    margin: 0;
+    font-size: 2.7777777778vw;
+    font-family: RiformaLLSub-Regular,sans-serif;
+    line-height: 1;
+    color: #000;
+    font-weight: 400;
+}
+
+.custom-filter-sidebar__close {
+   font-size: 24px;
+   font-family: RiformaLLSub-Regular,sans-serif;
+   color: #000;
+   background: none;
+   border: none;
+   cursor: pointer;
+}
+
+.custom-filter-sidebar__header-divider-wrapper{
+    padding: 0px 42px 0px 38px;
+    margin-top: 20px;
+}
+
+.custom-filter-sidebar__header-divider{
+    width: 100%;
+    height: 4px;
+    background-color: #000;
+}
+
+.custom-filter-sidebar__form {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.custom-filter-sidebar__options {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 42px 20px 38px;
+}
+
+.custom-filter-sidebar__group {
+    margin: 0;
+    padding: 0 0 var(--padding-xl);
+    border: 0;
+}
+
+.custom-filter-sidebar__group + .custom-filter-sidebar__group {
+    padding-top: var(--padding-xl);
+}
+
+.custom-filter-sidebar__group legend {
+    font-size: 24px;
+    color: #1A1A1A;
+}
+
+.custom-filter-sidebar__values {
+    display: grid;
+    gap: var(--gap-sm);
+}
+
+.custom-filter-sidebar__option {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.custom-filter-sidebar__option input[type='checkbox'] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.custom-filter-sidebar__checkbox {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 21px;
+    width: 21px;
+    height: 21px;
+    border: 1px solid #000;
+    background-color: #fff;
+}
+
+.custom-filter-sidebar__option input[type='checkbox']:checked + .custom-filter-sidebar__checkbox {
+    background-color: #fff;
+}
+
+.custom-filter-sidebar__option input[type='checkbox']:checked + .custom-filter-sidebar__checkbox::after {
+    position: absolute;
+    inset: 1px;
+    background-color: #000;
+    content: '';
+}
+
+.custom-filter-sidebar__option input[type='checkbox']:focus-visible + .custom-filter-sidebar__checkbox {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.custom-filter-sidebar__option input[type='checkbox']:disabled + .custom-filter-sidebar__checkbox {
+    border-color: currentColor;
+}
+
+.custom-filter-sidebar__option small {
+    margin-inline-start: auto;
+    opacity: 0.6;
+}
+
+.custom-filter-sidebar__option--disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+/* ── Dual-range price slider ───────────────────────────────────── */
+.custom-filter-sidebar__price-range {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 8px;
+}
+
+
+/* Track wrapper — positions the two range inputs on top of each other */
+.custom-filter-sidebar__range-track-wrapper {
+    position: relative;
+    height: 36px; /* enough room for the thumb */
+    display: flex;
+    align-items: center;
+}
+
+/* Grey background rail */
+.custom-filter-sidebar__range-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #D9D9D9;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* Black filled portion between the two thumbs */
+.custom-filter-sidebar__range-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: #1A1A1A;
+    border-radius: 2px;
+}
+
+/* Both range inputs sit on top of the track */
+.custom-filter-sidebar__range-input {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: black !important;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+    outline: none;
+}
+
+/* Only the thumb should receive pointer events — solid black circle */
+.custom-filter-sidebar__range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: auto;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #1A1A1A;
+    border: none;
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+}
+
+.custom-filter-sidebar__range-input::-moz-range-thumb {
+    pointer-events: auto;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #1A1A1A;
+    border: none;
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+}
+
+.custom-filter-sidebar__range-input::-webkit-slider-thumb:hover,
+.custom-filter-sidebar__range-input:active::-webkit-slider-thumb {
+    transform: scale(1.2);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+}
+
+.custom-filter-sidebar__range-input::-moz-range-thumb:hover,
+.custom-filter-sidebar__range-input:active::-moz-range-thumb {
+    transform: scale(1.2);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+}
+
+/* The max thumb sits above the min thumb in z-order */
+.custom-filter-sidebar__range-input--max {
+    z-index: 1;
+}
+
+.custom-filter-sidebar__range-input:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid #1A1A1A;
+    outline-offset: 3px;
+}
+
+.custom-filter-sidebar__range-input:focus-visible::-moz-range-thumb {
+    outline: 2px solid #1A1A1A;
+    outline-offset: 3px;
+}
+
+/* Number inputs below the slider */
+.custom-filter-sidebar__price-fields {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+/* Pill wrapper holds the ৳ symbol + number input */
+.custom-filter-sidebar__price-input-wrap {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    border: 1.5px solid #1A1A1A;
+    border-radius: 32px;
+    padding: 6px 14px;
+    background: #fff;
+    gap: 6px;
+    min-width: 0;
+}
+
+.custom-filter-sidebar__currency {
+    font-size: 18px;
+    color: #1A1A1A;
+    line-height: 1;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.custom-filter-sidebar__price-input-wrap input[type='number'] {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 18px;
+    color: #1A1A1A;
+    padding: 0;
+    /* Remove browser number spinners */
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.custom-filter-sidebar__price-input-wrap input[type='number']::-webkit-inner-spin-button,
+.custom-filter-sidebar__price-input-wrap input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.custom-filter-sidebar__price-to {
+    font-size: 18px;
+    color: #1A1A1A;
+    flex-shrink: 0;
+}
+
+.custom-filter-sidebar__actions {
+    display: none;
+    align-items: center;
+    gap: var(--gap-md);
+    flex-shrink: 0;
+    padding: var(--padding-lg) var(--padding-xl);
+    border-top: var(--style-border-width) solid rgb(var(--color-foreground-rgb) / 15%);
+    background: var(--color-background);
+}
+
+.custom-filter-sidebar__clear {
+    color: inherit;
+}
+
+.custom-filter-sidebar__apply {
+    flex: 1;
+    padding: var(--padding-md) var(--padding-lg);
+    border: 0;
+    background: var(--color-foreground);
+    color: var(--color-background);
+    cursor: pointer;
+}
+
